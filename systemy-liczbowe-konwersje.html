@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systemy liczbowe: konwersje 2, 8, 10, 16</title>
+<meta name="claude:search" content="Interaktywny trener zamiany liczb między systemami dwójkowym, ósemkowym, dziesiętnym i szesnastkowym. Użytkownik rozpisuje dzielenie z resztą, sumę iloczynów, schemat Hornera albo grupowanie bitów w polach tabeli, a strona sprawdza każde pole osobno. Zawiera krótką teorię z przykładami, tabelę cyfr od 0 do 15 i tabelę potęg.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Lexend:wght@500;600;700&display=swap">
+<style>
+/* Barwy firmowe KM Programs (skill km-barwy-html) */
+:root {
+  --km-mint: #52FCB5; --km-teal: #377678; --km-navy: #143350;
+  --bg: #F5F8F8; --surface: #FFFFFF; --surface-2: #EDF3F3; --border: #D9DEE3; --border-input: #7E8F9F;
+  --text: #143350; --text-muted: #566C81; --code-bg: #F0F5F5;
+  --primary: #377678; --primary-hover: #275866; --on-primary: #FFFFFF; --primary-soft: #E9F1F1; --focus: #377678;
+  --accent: #52FCB5; --accent-soft: #D9FEEF; --accent-line: #15A06E;
+  --table-head: #143350; --table-head-text: #FFFFFF; --table-head-code: #52FCB5; --active: #143350;
+  --danger: #B42318; --danger-soft: #FEE4E2; --warning: #B54708; --warning-soft: #FFE9D2;
+  --success: #1D6B4F; --success-soft: #E3F8EE;
+  --blue: #2569A0; --blue-soft: #E2EDF5; --highlight: #FDF0B5; --highlight-edge: #B58500;
+  --btn-bg: #377678; --btn-hover: #275866; --btn-ink: #FFFFFF;
+  --shadow: 0 1px 2px rgb(20 51 80 / 6%), 0 2px 8px rgb(20 51 80 / 6%);
+  --f-display: "Lexend", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1C2C; --surface: #102940; --surface-2: #143350; --border: #275866; --border-input: #69989A;
+    --text: #EFF4F4; --text-muted: #ABC5C6; --code-bg: #0D2236;
+    --primary: #7FD1D3; --primary-hover: #A6E1E2; --on-primary: #143350; --primary-soft: #15414A; --focus: #52FCB5;
+    --accent: #52FCB5; --accent-soft: #134A45; --accent-line: #52FCB5;
+    --table-head: #21507A; --table-head-text: #FFFFFF; --table-head-code: #52FCB5; --active: #EFF4F4;
+    --danger: #FDA29B; --danger-soft: #4C1F27; --warning: #FDA766; --warning-soft: #45280F;
+    --success: #52FCB5; --success-soft: #113F33;
+    --blue: #7DBCE9; --blue-soft: #173D5E; --highlight: #3B3712; --highlight-edge: #EDCB4A;
+    --btn-bg: #52FCB5; --btn-hover: #8DFDD0; --btn-ink: #143350;
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 2px 8px rgb(0 0 0 / 25%);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1C2C; --surface: #102940; --surface-2: #143350; --border: #275866; --border-input: #69989A;
+  --text: #EFF4F4; --text-muted: #ABC5C6; --code-bg: #0D2236;
+  --primary: #7FD1D3; --primary-hover: #A6E1E2; --on-primary: #143350; --primary-soft: #15414A; --focus: #52FCB5;
+  --accent: #52FCB5; --accent-soft: #134A45; --accent-line: #52FCB5;
+  --table-head: #21507A; --table-head-text: #FFFFFF; --table-head-code: #52FCB5; --active: #EFF4F4;
+  --danger: #FDA29B; --danger-soft: #4C1F27; --warning: #FDA766; --warning-soft: #45280F;
+  --success: #52FCB5; --success-soft: #113F33;
+  --blue: #7DBCE9; --blue-soft: #173D5E; --highlight: #3B3712; --highlight-edge: #EDCB4A;
+  --btn-bg: #52FCB5; --btn-hover: #8DFDD0; --btn-ink: #143350;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 2px 8px rgb(0 0 0 / 25%);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 4.5rem; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.6 var(--f-body); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.6vw, 3rem); font-weight: 700; line-height: 1.05; }
+h2 { font-size: clamp(1.45rem, 3vw, 1.9rem); font-weight: 600; }
+h3 { font-size: 1.12rem; font-weight: 600; }
+p, ol, ul { margin: 0; }
+a { color: var(--primary); }
+a:hover { color: var(--primary-hover); }
+sub { font-size: .68em; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nb { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wrap { max-width: 64rem; margin: 0 auto; padding-inline: clamp(1rem, 3vw, 2rem); }
+
+.hero { background: var(--surface); border-bottom: 4px solid var(--accent-line); }
+.hero .wrap { display: grid; gap: .8rem; padding-block: clamp(1.75rem, 4vw, 2.75rem); }
+.eyebrow { font: 600 .9rem var(--f-display); color: var(--primary); }
+.lead { font-size: 1.12rem; color: var(--text-muted); max-width: 46rem; }
+.toc { background: var(--bg); border-bottom: 1px solid var(--border); }
+.toc .wrap { display: flex; gap: .25rem; overflow-x: auto; padding-block: .4rem; }
+.toc a { flex: none; padding: .55rem .75rem; border-radius: 8px; text-decoration: none; color: var(--text-muted); font: 600 .92rem var(--f-display); }
+.toc a:hover { color: var(--text); background: var(--surface-2); }
+@media (min-width: 900px) { .toc { position: sticky; top: 0; z-index: 5; } }
+
+main.wrap { display: grid; gap: 3.25rem; padding-block: 2rem 4rem; }
+main section { display: grid; gap: 1rem; }
+.sect p, .sect li { max-width: 70ch; }
+.sect ol, .sect ul { padding-left: 1.3rem; display: grid; gap: .35rem; }
+.formula { font-variant-numeric: tabular-nums; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: .7rem 1rem; overflow-wrap: anywhere; }
+
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); padding: clamp(1rem, 2.5vw, 1.5rem); display: grid; gap: 1.2rem; }
+.ctl { display: grid; gap: 1rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.ctl .wide { grid-column: 1 / -1; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { font: 600 .9rem var(--f-display); color: var(--text-muted); padding: 0; margin-bottom: .45rem; }
+.seg { display: flex; flex-wrap: wrap; gap: .4rem; }
+.seg label { position: relative; display: inline-flex; }
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg span { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 48px; padding: .4rem .9rem; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); font: 600 .95rem var(--f-display); color: var(--text); }
+.seg label:hover input:not(:checked):not(:disabled) + span { border-color: var(--primary); color: var(--primary); }
+.seg input:checked + span { background: var(--table-head); border-color: var(--table-head); color: var(--table-head-text); }
+.seg input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+.seg input:disabled { cursor: not-allowed; }
+.seg input:disabled + span { border-style: dashed; color: var(--text-muted); background: var(--surface-2); text-decoration: line-through; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.own { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; }
+.own label { font-weight: 700; }
+#ownIn { font: 500 1rem var(--f-mono); min-height: 44px; width: 13rem; padding: .4rem .6rem; border: 1px solid var(--border-input); border-radius: 8px; background: var(--surface); color: var(--text); }
+
+button { font: 600 .95rem var(--f-display); min-height: 44px; padding: .5rem 1rem; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+button:hover { border-color: var(--primary); color: var(--primary); }
+button.pri { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-ink); }
+button.pri:hover { background: var(--btn-hover); border-color: var(--btn-hover); color: var(--btn-ink); }
+
+.task { display: grid; gap: 1.25rem; border-top: 1px solid var(--border); padding-top: 1.2rem; }
+.task-head { font-size: clamp(1.25rem, 2.6vw, 1.6rem); }
+.stage { display: grid; gap: .85rem; }
+.stage + .stage, .locked { border-top: 1px dashed var(--border); padding-top: 1.2rem; }
+.locked { color: var(--text-muted); }
+.hint { background: var(--primary-soft); border-radius: 10px; padding: .7rem .95rem; max-width: 52rem; }
+.acts { display: flex; flex-wrap: wrap; gap: .5rem; }
+.msg { font-weight: 700; min-height: 1.6em; }
+.msg.ok { color: var(--success); }
+.msg.bad { color: var(--danger); }
+.expr { background: var(--surface-2); border-radius: 8px; padding: .6rem .85rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.done { border-radius: 12px; padding: .9rem 1.1rem; font: 600 1.15rem var(--f-display); }
+.done.ok { background: var(--success-soft); border: 1px solid var(--success); }
+.done.sol { background: var(--blue-soft); border: 1px solid var(--blue); }
+
+.scroll { overflow-x: auto; max-width: 100%; }
+.wt, .ref { border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.wt th, .wt td, .ref th, .ref td { padding: .35rem .5rem; text-align: center; white-space: nowrap; border-bottom: 1px solid var(--border); }
+.wt thead th, .ref thead th { background: var(--table-head); color: var(--table-head-text); font: 600 .85rem var(--f-display); }
+.wt thead th:first-child, .ref thead th:first-child { border-top-left-radius: 8px; }
+.wt thead th:last-child, .ref thead th:last-child { border-top-right-radius: 8px; }
+.wt tbody th, .ref tbody th { background: var(--surface-2); font: 600 .85rem var(--f-display); text-align: left; }
+.wt .num { font: 600 1.05rem var(--f-mono); text-align: right; }
+.wt .op { color: var(--text-muted); }
+.wt .dig { font: 600 1.15rem var(--f-mono); }
+.wt .pow { color: var(--text-muted); font-family: var(--f-mono); }
+.wt .prev { font: 600 1rem var(--f-mono); color: var(--text); }
+.res { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-weight: 700; }
+.ref td { font-family: var(--f-mono); }
+.ref tbody tr:nth-child(even) td { background: var(--surface-2); }
+
+.f { display: inline-flex; align-items: center; gap: .15rem; }
+.f::after { content: ""; display: inline-block; width: 1em; font-weight: 700; text-align: center; }
+.f input { width: calc(var(--w) * 1ch + 1.1rem); min-height: 44px; font: 500 1rem var(--f-mono); text-align: center; padding: .3rem .45rem; border: 1px solid var(--border-input); border-radius: 7px; background: var(--surface); color: var(--text); }
+.res .f input { text-align: left; }
+.f[data-s="ok"] input { border-color: var(--success); background: var(--success-soft); }
+.f[data-s="ok"]::after { content: "✓"; color: var(--success); }
+.f[data-s="bad"] input { border: 2px solid var(--danger); background: var(--danger-soft); }
+.f[data-s="bad"]::after { content: "✗"; color: var(--danger); }
+.f[data-s="sol"] input { border-color: var(--blue); background: var(--blue-soft); }
+
+.groups { display: flex; flex-wrap: wrap; gap: .6rem; }
+.grp { display: grid; justify-items: center; gap: .3rem; padding: .6rem .7rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.bits { font: 600 1.2rem var(--f-mono); letter-spacing: .06em; }
+.padz { color: var(--text-muted); }
+.arr { color: var(--text-muted); line-height: 1; }
+
+.ex { display: grid; gap: .7rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.1rem; }
+.ex .cap { font: 600 1rem var(--f-display); }
+.v { display: inline-block; font: 600 1rem var(--f-mono); background: var(--primary-soft); border-radius: 6px; padding: .15rem .45rem; min-width: 1.8em; }
+.exs { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); align-items: start; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Informatyka · systemy liczbowe</p>
+    <h1>Konwersje liczb: systemy 2, 8, 10 i 16</h1>
+    <p class="lead">Ćwicz zamianę liczb krok po kroku. Rozpisujesz dzielenie z resztą, sumę iloczynów, schemat Hornera albo grupowanie bitów, a strona sprawdza każde pole osobno. Pod ćwiczeniami znajdziesz krótki opis każdej metody z przykładami.</p>
+  </div>
+</header>
+<nav class="toc" aria-label="Sekcje strony">
+  <div class="wrap">
+    <a href="#cwiczenia">Ćwiczenia</a><a href="#podstawy">Podstawy</a><a href="#dzielenie">Dzielenie z resztą</a><a href="#suma">Suma iloczynów</a><a href="#horner">Schemat Hornera</a><a href="#grupowanie">Grupowanie bitów</a>
+  </div>
+</nav>
+
+<main class="wrap">
+<section id="cwiczenia">
+  <h2>Ćwiczenia</h2>
+  <p>Wybierz system źródłowy, system docelowy i metodę. Wpisz wyniki w pola i kliknij "Sprawdź". Klawisz Enter przenosi do następnego pola.</p>
+  <div class="panel">
+    <div class="ctl">
+      <fieldset><legend>Z systemu</legend>
+        <div class="seg" id="fromSeg">
+          <label><input type="radio" name="from" value="2"><span>2</span></label>
+          <label><input type="radio" name="from" value="8"><span>8</span></label>
+          <label><input type="radio" name="from" value="10"><span>10</span></label>
+          <label><input type="radio" name="from" value="16"><span>16</span></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Na system</legend>
+        <div class="seg" id="toSeg">
+          <label><input type="radio" name="to" value="2"><span>2</span></label>
+          <label><input type="radio" name="to" value="8"><span>8</span></label>
+          <label><input type="radio" name="to" value="10"><span>10</span></label>
+          <label><input type="radio" name="to" value="16"><span>16</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="wide"><legend>Metoda</legend><div class="seg" id="mSeg"></div></fieldset>
+      <fieldset class="wide"><legend>Zakres losowanych liczb (wartości w systemie 10)</legend>
+        <div class="seg" id="rSeg">
+          <label><input type="radio" name="r" value="0"><span>16–255</span></label>
+          <label><input type="radio" name="r" value="1"><span>256–4&nbsp;095</span></label>
+          <label><input type="radio" name="r" value="2"><span>4&nbsp;096–65&nbsp;535</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="row">
+      <button type="button" class="pri" id="newBtn">Losuj nową liczbę</button>
+      <form id="own" class="own" novalidate>
+        <label for="ownIn">Albo wpisz własną liczbę w systemie <span id="ownBase">10</span>:</label>
+        <input id="ownIn" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="30">
+        <button type="submit">Ustaw</button>
+      </form>
+    </div>
+    <p id="ownMsg" class="msg bad" role="status"></p>
+    <div class="task" id="task">
+      <h3 class="task-head" id="taskHead"></h3>
+      <div id="stages"></div>
+      <p class="done" id="done" role="status" hidden></p>
+    </div>
+  </div>
+</section>
+
+<section id="podstawy" class="sect">
+  <h2>System pozycyjny w skrócie</h2>
+  <p>W systemie o podstawie p używamy p cyfr: od 0 do p − 1. Wartość cyfry zależy od jej pozycji. Pozycje liczymy od prawej strony, zaczynając od 0. Pozycja k ma wagę p<sup>k</sup>.</p>
+  <p class="formula">123<sub>10</sub> = 1 · 10<sup>2</sup> + 2 · 10<sup>1</sup> + 3 · 10<sup>0</sup> = 100 + 20 + 3</p>
+  <p>Podstawę systemu zapisujemy w indeksie dolnym, np. 101100<sub>2</sub>, 54<sub>8</sub>, 44<sub>10</sub>, 2C<sub>16</sub>. W systemie 16 brakuje cyfr większych od 9, dlatego używamy liter: A = 10, B = 11, C = 12, D = 13, E = 14, F = 15.</p>
+  <div class="exs">
+    <div class="ex">
+      <p class="cap">Cyfry od 0 do 15 w czterech systemach</p>
+      <div class="scroll"><table class="ref" id="digits"><thead><tr><th scope="col">System 10</th><th scope="col">System 2</th><th scope="col">System 8</th><th scope="col">System 16</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="ex">
+      <p class="cap">Potęgi podstaw (wagi pozycji)</p>
+      <div class="scroll"><table class="ref" id="pows"></table></div>
+    </div>
+  </div>
+</section>
+
+<section id="dzielenie" class="sect">
+  <h2>Z systemu 10 do 2, 8 i 16: dzielenie z resztą</h2>
+  <ol>
+    <li>Podziel liczbę przez podstawę systemu docelowego. Zapisz iloraz (całkowitą część wyniku) i resztę.</li>
+    <li>Iloraz z poprzedniego wiersza podziel przez tę samą podstawę.</li>
+    <li>Powtarzaj dzielenie, aż iloraz wyniesie 0.</li>
+    <li>Odczytaj reszty od dołu do góry. W systemie 16 reszty od 10 do 15 zapisz literami od A do F.</li>
+  </ol>
+  <p>Reszta jest zawsze mniejsza od podstawy systemu. Dlatego każda reszta to jedna cyfra wyniku.</p>
+  <div class="exs">
+    <div class="ex" data-kind="div" data-from="10" data-to="2" data-n="44"></div>
+    <div class="ex" data-kind="div" data-from="10" data-to="8" data-n="44"></div>
+    <div class="ex" data-kind="div" data-from="10" data-to="16" data-n="2026"></div>
+  </div>
+</section>
+
+<section id="suma" class="sect">
+  <h2>Z systemu 2, 8 i 16 do 10: suma iloczynów</h2>
+  <p>Każdą cyfrę mnożymy przez wagę jej pozycji, czyli przez potęgę podstawy. Wynik to suma tych iloczynów. Cyfry szesnastkowe A–F zamieniamy przed mnożeniem na liczby od 10 do 15.</p>
+  <p class="formula">c<sub>k</sub> … c<sub>1</sub> c<sub>0</sub> (w systemie p) = c<sub>k</sub> · p<sup>k</sup> + … + c<sub>1</sub> · p<sup>1</sup> + c<sub>0</sub> · p<sup>0</sup></p>
+  <div class="exs">
+    <div class="ex" data-kind="sum" data-from="2" data-to="10" data-n="44"></div>
+    <div class="ex" data-kind="sum" data-from="8" data-to="10" data-n="44"></div>
+    <div class="ex" data-kind="sum" data-from="16" data-to="10" data-n="2026"></div>
+  </div>
+</section>
+
+<section id="horner" class="sect">
+  <h2>Z systemu 2, 8 i 16 do 10: schemat Hornera</h2>
+  <p>Schemat Hornera daje ten sam wynik co suma iloczynów, ale nie wymaga liczenia potęg. Zaczynasz od wartości pierwszej cyfry z lewej. Dla każdej kolejnej cyfry mnożysz dotychczasowy wynik przez podstawę i dodajesz tę cyfrę.</p>
+  <p class="formula">7EA<sub>16</sub> = (7 · 16 + 14) · 16 + 10 = 126 · 16 + 10 = 2026<sub>10</sub></p>
+  <p>Wyniki pośrednie to te same liczby, które w dzieleniu z resztą są dzielnymi, tylko w odwrotnej kolejności. Dla 101100<sub>2</sub> są to 1, 2, 5, 11, 22, 44.</p>
+  <div class="exs">
+    <div class="ex" data-kind="horner" data-from="2" data-to="10" data-n="44"></div>
+    <div class="ex" data-kind="horner" data-from="16" data-to="10" data-n="2026"></div>
+  </div>
+</section>
+
+<section id="grupowanie" class="sect">
+  <h2>Między systemami 2, 8 i 16: grupowanie bitów</h2>
+  <p>8 = 2<sup>3</sup>, dlatego jedna cyfra ósemkowa to dokładnie 3 bity. 16 = 2<sup>4</sup>, dlatego jedna cyfra szesnastkowa to dokładnie 4 bity. Dzięki temu nie trzeba przechodzić przez system 10.</p>
+  <ul>
+    <li><strong>Z 2 do 8 albo 16.</strong> Podziel bity na grupy po 3 (dla systemu 8) albo po 4 (dla systemu 16), licząc od prawej strony. Pierwszą grupę z lewej uzupełnij zerami. Każdą grupę zamień na jedną cyfrę.</li>
+    <li><strong>Z 8 albo 16 do 2.</strong> Każdą cyfrę zamień na 3 albo 4 bity razem z zerami wiodącymi. Zapisz grupy obok siebie. Zera na początku całej liczby możesz pominąć.</li>
+    <li><strong>Między 8 a 16.</strong> Przejdź przez system 2. Najpierw każdą cyfrę zamień na bity, potem podziel bity na nowe grupy.</li>
+  </ul>
+  <p class="formula">54<sub>8</sub> → 101 100 → 101100<sub>2</sub> → 0010 1100 → 2C<sub>16</sub></p>
+  <div class="exs">
+    <div class="ex" data-kind="group" data-from="2" data-to="8" data-n="44"></div>
+    <div class="ex" data-kind="group" data-from="2" data-to="16" data-n="44"></div>
+    <div class="ex" data-kind="expand" data-from="16" data-to="2" data-n="2026"></div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const DIG = '0123456789ABCDEF';
+const NAME = { 2: 'dwójkowy', 8: 'ósemkowy', 10: 'dziesiętny', 16: 'szesnastkowy' };
+const ALLOWED = { 2: 'cyfry 0 i 1', 8: 'cyfry od 0 do 7', 10: 'cyfry od 0 do 9', 16: 'cyfry od 0 do 9 i litery od A do F' };
+const RANGES = [[16, 255], [256, 4095], [4096, 65535]];
+const MAX_OWN = 1048575;
+const MAX_ROWS = 40;
+const ANCHOR = { div: 'dzielenie', sum: 'suma', horner: 'horner', group: 'grupowanie', expand: 'grupowanie' };
+
+const $ = id => document.getElementById(id);
+const $k = (box, k) => box.querySelector(`[data-k="${k}"]`);
+const norm = s => String(s).replace(/\s+/g, '').toUpperCase();
+const strip0 = s => s.replace(/^0+(?=.)/, '');
+const isIn = (s, p) => s.length > 0 && [...s].every(ch => { const d = DIG.indexOf(ch); return d >= 0 && d < p; });
+const inBase = (n, p) => n.toString(p).toUpperCase();
+const eqNum = (raw, exp, p) => { const s = norm(raw); return isIn(s, p) && strip0(s) === exp; };
+const eqDec = (raw, v) => eqNum(raw, String(v), 10);
+const dec = raw => { const s = norm(raw); return /^\d{1,12}$/.test(s) ? Number(s) : null; };
+const gOf = p => (p === 8 ? 3 : 4);
+const modeOf = p => (p === 16 ? 'text' : 'numeric');
+const sub = (t, p) => `<span class="nb">${t}<sub>${p}</sub></span>`;
+const fld = (k, w, label, mode = 'numeric') =>
+  `<span class="f"><input data-k="${k}" style="--w:${w}" inputmode="${mode}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="${Math.max(w + 6, 12)}" aria-label="${label}"></span>`;
+const mark = (inp, ok) => { inp.closest('.f').dataset.s = ok ? 'ok' : 'bad'; inp.setAttribute('aria-invalid', String(!ok)); return ok ? 1 : 0; };
+
+/* Dzielenie z resztą: system 10 -> p */
+function buildDiv(box, d) {
+  const p = d.to, n = d.n, hex = p === 16, res = inBase(n, p), qw = String(n).length;
+  box.innerHTML = `<div class="scroll"><table class="wt"><thead><tr><th scope="col">Dzielna</th><th scope="col"><span class="sr">Dzielenie</span></th><th scope="col">Iloraz</th><th scope="col">Reszta</th>${hex ? '<th scope="col">Cyfra</th>' : ''}</tr></thead><tbody></tbody></table></div>
+<p class="res">${hex ? 'Wynik (cyfry od dołu do góry):' : 'Wynik (reszty od dołu do góry):'} ${fld('wynik', 20, 'Wynik', modeOf(p))}<sub>${p}</sub></p>`;
+  const tb = box.querySelector('tbody'), out = $k(box, 'wynik'), rows = [];
+  const inp = (i, c) => rows[i].querySelector(`[data-k="${c}${i}"]`);
+  const add = () => {
+    const i = rows.length, tr = document.createElement('tr');
+    tr.innerHTML = `<td class="num"></td><td class="op">: ${p} =</td><td>${fld('q' + i, qw, `Iloraz, wiersz ${i + 1}`)}</td><td><span class="op">r.</span> ${fld('r' + i, 2, `Reszta, wiersz ${i + 1}`)}</td>${hex ? `<td>${fld('c' + i, 1, `Cyfra, wiersz ${i + 1}`, 'text')}</td>` : ''}`;
+    tb.append(tr);
+    rows.push(tr);
+  };
+  // Dzielna w wierszu i to iloraz wpisany w wierszu i - 1. Wiersze pojawiają się, dopóki iloraz jest dodatni.
+  const sync = () => {
+    let dv = n, i = 0;
+    for (;;) {
+      if (i === rows.length) add();
+      rows[i].hidden = false;
+      rows[i].dataset.d = dv;
+      rows[i].cells[0].textContent = dv;
+      const q = dec(inp(i, 'q').value);
+      i++;
+      if (q === null || q === 0 || i === MAX_ROWS) break;
+      dv = q;
+    }
+    for (let j = i; j < rows.length; j++) rows[j].hidden = true;
+  };
+  sync();
+  return {
+    check() {
+      sync();
+      let ok = 0, t = 1;
+      rows.filter(r => !r.hidden).forEach((tr, i) => {
+        const dv = Number(tr.dataset.d), r = dv % p;
+        ok += mark(inp(i, 'q'), eqDec(inp(i, 'q').value, Math.floor(dv / p)));
+        ok += mark(inp(i, 'r'), eqDec(inp(i, 'r').value, r));
+        t += 2;
+        if (hex) { ok += mark(inp(i, 'c'), norm(inp(i, 'c').value) === DIG[r]); t++; }
+      });
+      ok += mark(out, eqNum(out.value, res, p));
+      return [ok, t];
+    },
+    solve() {
+      box.querySelectorAll('input').forEach(x => { x.value = ''; });
+      let dv = n, i = 0;
+      do {
+        if (i === rows.length) add();
+        const q = Math.floor(dv / p), r = dv % p;
+        inp(i, 'q').value = q;
+        inp(i, 'r').value = r;
+        if (hex) inp(i, 'c').value = DIG[r];
+        dv = q;
+        i++;
+      } while (dv > 0);
+      out.value = res;
+      sync();
+    },
+    onInput: sync,
+    expr: `${hex ? 'Cyfry' : 'Reszty'} od dołu do góry: ${[...res].join(', ')}. Wynik: ${sub(n, 10)} = ${sub(res, p)}`
+  };
+}
+
+/* Suma iloczynów: system p -> 10 */
+function buildSum(box, d) {
+  const p = d.from, n = d.n, s = inBase(n, p), k = s.length, hex = p === 16;
+  const cols = [...s].map((ch, i) => { const e = k - 1 - i, v = DIG.indexOf(ch), w = p ** e; return { ch, e, v, w, m: v * w }; });
+  const ww = String(p ** (k - 1)).length, mw = String((p - 1) * p ** (k - 1)).length;
+  const row = (h, f) => `<tr><th scope="row">${h}</th>${cols.map(f).join('')}</tr>`;
+  box.innerHTML = `<div class="scroll"><table class="wt"><tbody>
+${row('Potęga', c => `<td class="pow">${p}<sup>${c.e}</sup></td>`)}
+${row('Waga', c => `<td>${fld('w' + c.e, ww, `Waga: ${p} do potęgi ${c.e}`)}</td>`)}
+${row('Cyfra', c => `<td class="dig">${c.ch}</td>`)}
+${hex ? row('Wartość cyfry', c => `<td>${fld('v' + c.e, 2, `Wartość cyfry ${c.ch} na pozycji ${c.e}`)}</td>`) : ''}
+${row('Iloczyn', c => `<td>${fld('m' + c.e, mw, `Iloczyn na pozycji ${c.e}`)}</td>`)}
+</tbody></table></div>
+<p class="res">Suma iloczynów: ${fld('suma', 10, 'Suma iloczynów')}<sub>10</sub></p>`;
+  const nz = cols.filter(c => c.m > 0).map(c => c.m);
+  return {
+    check() {
+      let ok = 0, t = 1;
+      for (const c of cols) {
+        ok += mark($k(box, 'w' + c.e), eqDec($k(box, 'w' + c.e).value, c.w));
+        if (hex) { ok += mark($k(box, 'v' + c.e), eqDec($k(box, 'v' + c.e).value, c.v)); t++; }
+        ok += mark($k(box, 'm' + c.e), eqDec($k(box, 'm' + c.e).value, c.m));
+        t += 2;
+      }
+      ok += mark($k(box, 'suma'), eqDec($k(box, 'suma').value, n));
+      return [ok, t];
+    },
+    solve() {
+      for (const c of cols) {
+        $k(box, 'w' + c.e).value = c.w;
+        if (hex) $k(box, 'v' + c.e).value = c.v;
+        $k(box, 'm' + c.e).value = c.m;
+      }
+      $k(box, 'suma').value = n;
+    },
+    expr: `${sub(s, p)} = ${cols.map(c => `${c.v} · ${c.w}`).join(' + ')}${nz.length > 1 ? ` = ${nz.join(' + ')}` : ''} = ${sub(n, 10)}`
+  };
+}
+
+/* Schemat Hornera: system p -> 10 */
+function buildHorner(box, d) {
+  const p = d.from, n = d.n, s = inBase(n, p), vals = [...s].map(ch => DIG.indexOf(ch)), hw = String(n).length;
+  const chain = [];
+  vals.reduce((w, v) => { const x = w * p + v; chain.push(x); return x; }, 0);
+  box.innerHTML = `<div class="scroll"><table class="wt"><thead><tr><th scope="col">Cyfra</th><th scope="col">Obliczenie</th><th scope="col">Wynik</th></tr></thead><tbody>${vals.map((v, i) => `<tr><td class="dig">${s[i]}</td><td class="op">${i === 0 ? 'wartość pierwszej cyfry' : `<span class="prev"></span> · ${p} + ${v} =`}</td><td>${fld('h' + i, hw, `Wynik, wiersz ${i + 1}`)}</td></tr>`).join('')}</tbody></table></div>
+<p class="res">Ostatni wynik w tabeli to liczba w systemie 10.</p>`;
+  const h = i => $k(box, 'h' + i), prevs = box.querySelectorAll('.prev');
+  // W obliczeniu wiersza i pokazujemy wynik wpisany w wierszu i - 1.
+  const sync = () => prevs.forEach((el, j) => { const v = dec(h(j).value); el.textContent = v === null ? '?' : v; });
+  sync();
+  return {
+    check() {
+      let ok = 0;
+      vals.forEach((v, i) => {
+        const pv = i === 0 ? 0 : dec(h(i - 1).value);
+        ok += mark(h(i), eqDec(h(i).value, pv === null ? chain[i] : pv * p + v));
+      });
+      return [ok, vals.length];
+    },
+    solve() { chain.forEach((x, i) => { h(i).value = x; }); sync(); },
+    onInput: sync,
+    expr: `Kolejne wyniki: ${chain.join(' → ')}. Wynik: ${sub(s, p)} = ${sub(n, 10)}`
+  };
+}
+
+/* Grupowanie bitów: system 2 -> 8 albo 16 */
+function buildGroup(box, d) {
+  const q = d.to, g = gOf(q), n = d.n, b = n.toString(2), pad = (g - b.length % g) % g, res = inBase(n, q);
+  const groups = ('0'.repeat(pad) + b).match(new RegExp(`.{${g}}`, 'g'));
+  const digs = groups.map(gr => DIG[parseInt(gr, 2)]);
+  box.innerHTML = `<div class="groups">${groups.map((gr, i) => `<div class="grp"><span class="bits">${[...gr].map((ch, j) => (i * g + j < pad ? `<span class="padz" title="dopisane zero">${ch}</span>` : ch)).join('')}</span><span class="arr" aria-hidden="true">↓</span>${fld('g' + i, 1, `Cyfra dla grupy ${gr}`, modeOf(q))}</div>`).join('')}</div>
+<p class="res">Wynik: ${fld('wynik', 12, 'Wynik', modeOf(q))}<sub>${q}</sub></p>`;
+  return {
+    check() {
+      let ok = 0;
+      digs.forEach((dg, i) => { ok += mark($k(box, 'g' + i), norm($k(box, 'g' + i).value) === dg); });
+      ok += mark($k(box, 'wynik'), eqNum($k(box, 'wynik').value, res, q));
+      return [ok, digs.length + 1];
+    },
+    solve() { digs.forEach((dg, i) => { $k(box, 'g' + i).value = dg; }); $k(box, 'wynik').value = res; },
+    expr: `${sub(b, 2)} → ${groups.join(' ')} → ${digs.join(' ')} → ${sub(res, q)}`
+  };
+}
+
+/* Zamiana cyfr na grupy bitów: system 8 albo 16 -> 2 */
+function buildExpand(box, d) {
+  const p = d.from, g = gOf(p), n = d.n, s = inBase(n, p), res = n.toString(2);
+  const groups = [...s].map(ch => DIG.indexOf(ch).toString(2).padStart(g, '0'));
+  box.innerHTML = `<div class="groups">${[...s].map((ch, i) => `<div class="grp"><span class="bits">${ch}</span><span class="arr" aria-hidden="true">↓</span>${fld('g' + i, g, `${g} bity dla cyfry ${ch}`)}</div>`).join('')}</div>
+<p class="res">Wynik: ${fld('wynik', 24, 'Wynik')}<sub>2</sub></p>`;
+  return {
+    check() {
+      let ok = 0;
+      groups.forEach((gr, i) => { ok += mark($k(box, 'g' + i), norm($k(box, 'g' + i).value) === gr); });
+      ok += mark($k(box, 'wynik'), eqNum($k(box, 'wynik').value, res, 2));
+      return [ok, groups.length + 1];
+    },
+    solve() { groups.forEach((gr, i) => { $k(box, 'g' + i).value = gr; }); $k(box, 'wynik').value = res; },
+    expr: `${sub(s, p)} → ${groups.join(' ')} → ${sub(res, 2)}`
+  };
+}
+
+const BUILD = { div: buildDiv, sum: buildSum, horner: buildHorner, group: buildGroup, expand: buildExpand };
+const TITLE = d => ({ div: `Dzielenie przez ${d.to}`, sum: 'Suma iloczynów', horner: 'Schemat Hornera', group: `Grupowanie bitów po ${gOf(d.to)}`, expand: `Każda cyfra na ${gOf(d.from)} bity` })[d.kind];
+const HINT = d => {
+  const p = d.kind === 'div' || d.kind === 'group' ? d.to : d.from;
+  switch (d.kind) {
+    case 'div': return `Dziel przez ${p}. Iloraz to całkowita część wyniku dzielenia, a reszta to liczba od 0 do ${p - 1}. Wpisany iloraz przechodzi do następnego wiersza jako dzielna. Kończysz, gdy iloraz wynosi 0.${p === 16 ? ' W kolumnie Cyfra zapisz resztę jako cyfrę szesnastkową, np. 10 jako A.' : ''} Wynik to ${p === 16 ? 'cyfry' : 'reszty'} czytane od dołu do góry.`;
+    case 'sum': return `Waga pozycji to potęga liczby ${p}. Pozycje liczymy od prawej, od zera.${p === 16 ? ' W wierszu Wartość cyfry wpisz liczbę, którą oznacza cyfra, np. A to 10.' : ''} Iloczyn to wartość cyfry pomnożona przez wagę. Wynik to suma iloczynów.`;
+    case 'horner': return `W pierwszym wierszu wpisz wartość pierwszej cyfry z lewej. W każdym kolejnym wierszu pomnóż poprzedni wynik przez ${p} i dodaj kolejną cyfrę. Poprzedni wynik pojawia się w obliczeniu automatycznie.`;
+    case 'group': return `Bity podzielono na grupy po ${gOf(p)}, licząc od prawej strony. Szare zera dopisano z lewej, żeby pierwsza grupa była pełna. Każdą grupę zamień na jedną cyfrę systemu ${p}.${p === 16 ? ' Wartości od 10 do 15 zapisz literami od A do F.' : ''}`;
+    default: return `Każdą cyfrę zamień na dokładnie ${gOf(p)} bity razem z zerami wiodącymi, np. 1 to ${'1'.padStart(gOf(p), '0')}. Wynik to wszystkie grupy zapisane obok siebie. Zera na początku wyniku możesz pominąć.`;
+  }
+};
+
+const METHODS = (from, to) => {
+  if (from === 10) return [['div', 'Dzielenie z resztą']];
+  if (to === 10) return [['sum', 'Suma iloczynów'], ['horner', 'Schemat Hornera']];
+  return [
+    ['grp', from === 2 || to === 2 ? 'Grupowanie bitów' : 'Grupowanie bitów (przez system 2)'],
+    ['sum', 'Przez system 10: suma iloczynów i dzielenie'],
+    ['horner', 'Przez system 10: schemat Hornera i dzielenie']
+  ];
+};
+const PLAN = (from, to, m, n) => {
+  if (from === 10) return [{ kind: 'div', from, to, n }];
+  if (to === 10) return [{ kind: m, from, to, n }];
+  if (m === 'grp') {
+    if (from === 2) return [{ kind: 'group', from, to, n }];
+    if (to === 2) return [{ kind: 'expand', from, to, n }];
+    return [{ kind: 'expand', from, to: 2, n }, { kind: 'group', from: 2, to, n }];
+  }
+  return [{ kind: m, from, to: 10, n }, { kind: 'div', from: 10, to, n }];
+};
+
+function makeStage(d, i, count, onDone) {
+  const el = document.createElement('section');
+  el.className = 'stage';
+  Object.assign(el.dataset, { kind: d.kind, from: d.from, to: d.to, n: d.n });
+  el.innerHTML = `<h3>${count > 1 ? `Etap ${i + 1} z ${count}: ` : ''}${TITLE(d)}, ${sub(inBase(d.n, d.from), d.from)} → system ${d.to}</h3>
+<p class="hint">${HINT(d)} <a href="#${ANCHOR[d.kind]}">Opis metody</a></p>
+<div class="ws"></div>
+<p class="expr" hidden></p>
+<div class="acts"><button type="button" class="pri" data-a="check">Sprawdź</button><button type="button" data-a="solve">Pokaż rozwiązanie</button><button type="button" data-a="clear">Wyczyść</button></div>
+<p class="msg" role="status"></p>`;
+  const box = el.querySelector('.ws'), msg = el.querySelector('.msg'), ex = el.querySelector('.expr');
+  const w = BUILD[d.kind](box, d);
+  const say = (t, cls) => { msg.textContent = t; msg.className = `msg ${cls}`; };
+  const unmark = () => {
+    box.querySelectorAll('.f').forEach(f => { delete f.dataset.s; });
+    box.querySelectorAll('input').forEach(x => { x.removeAttribute('aria-invalid'); });
+  };
+  const finish = how => { ex.innerHTML = w.expr; ex.hidden = false; onDone(how); };
+  el.addEventListener('input', e => {
+    const f = e.target.closest('.f');
+    if (f) { delete f.dataset.s; e.target.removeAttribute('aria-invalid'); }
+    w.onInput?.();
+  });
+  el.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+    e.preventDefault();
+    const all = [...box.querySelectorAll('input')].filter(x => !x.closest('[hidden]'));
+    const j = all.indexOf(e.target);
+    if (j < all.length - 1) all[j + 1].focus();
+    else el.querySelector('[data-a="check"]').click();
+  });
+  el.querySelector('.acts').addEventListener('click', e => {
+    const a = e.target.closest('button')?.dataset.a;
+    if (a === 'check') {
+      unmark();
+      const [ok, t] = w.check();
+      if (ok === t) {
+        say(`Wszystkie pola są poprawne (${t} z ${t}).${i + 1 < count ? ` Przejdź do etapu ${i + 2}.` : ''}`, 'ok');
+        finish('ok');
+      } else {
+        say(`Poprawne pola: ${ok} z ${t}. Popraw pola oznaczone znakiem ✗.`, 'bad');
+      }
+    } else if (a === 'solve') {
+      w.solve();
+      unmark();
+      box.querySelectorAll('.f').forEach(f => { if (!f.closest('[hidden]')) f.dataset.s = 'sol'; });
+      say('Pokazano rozwiązanie. Kliknij "Wyczyść", żeby spróbować samodzielnie.', '');
+      finish('sol');
+    } else if (a === 'clear') {
+      box.querySelectorAll('input').forEach(x => { x.value = ''; });
+      unmark();
+      w.onInput?.();
+      ex.hidden = true;
+      say('', '');
+    }
+  });
+  return el;
+}
+
+/* Ćwiczenia */
+const st = { from: 10, to: 2, m: 'div', r: 0, n: 0 };
+const ownIn = $('ownIn'), ownMsg = $('ownMsg'), stagesEl = $('stages'), doneEl = $('done');
+
+function renderTask() {
+  const plan = PLAN(st.from, st.to, st.m, st.n);
+  const src = inBase(st.n, st.from), dst = inBase(st.n, st.to);
+  $('task').dataset.n = st.n;
+  $('taskHead').innerHTML = `Zamień ${sub(src, st.from)} na system ${NAME[st.to]}.`;
+  doneEl.hidden = true;
+  const slots = plan.map((_, i) => {
+    const ph = document.createElement('p');
+    ph.className = 'locked';
+    ph.textContent = `Etap ${i + 1} pojawi się po poprawnym wykonaniu etapu ${i} albo po kliknięciu "Pokaż rozwiązanie".`;
+    return ph;
+  });
+  const opened = [];
+  const open = i => {
+    opened[i] = true;
+    const el = makeStage(plan[i], i, plan.length, how => {
+      if (i + 1 < plan.length) {
+        if (!opened[i + 1]) open(i + 1);
+      } else {
+        doneEl.innerHTML = `${how === 'ok' ? 'Gotowe. ' : 'Rozwiązanie: '}${sub(src, st.from)} = ${sub(dst, st.to)}`;
+        doneEl.className = `done ${how}`;
+        doneEl.hidden = false;
+      }
+    });
+    slots[i].replaceWith(el);
+    slots[i] = el;
+  };
+  stagesEl.replaceChildren(...slots);
+  open(0);
+}
+
+function syncCtl() {
+  const pick = (name, v) => { document.querySelector(`input[name="${name}"][value="${v}"]`).checked = true; };
+  pick('from', st.from);
+  document.querySelectorAll('input[name="to"]').forEach(x => { x.disabled = Number(x.value) === st.from; });
+  pick('to', st.to);
+  const ms = METHODS(st.from, st.to);
+  if (!ms.some(([k]) => k === st.m)) st.m = ms[0][0];
+  $('mSeg').innerHTML = ms.map(([k, l]) => `<label><input type="radio" name="m" value="${k}"${k === st.m ? ' checked' : ''}><span>${l}</span></label>`).join('');
+  pick('r', st.r);
+  $('ownBase').textContent = st.from;
+  ownIn.inputMode = modeOf(st.from);
+  ownIn.placeholder = `np. ${inBase(st.from === 2 ? 44 : 2026, st.from)}`;
+  ownMsg.textContent = '';
+}
+
+function randomN() {
+  const [lo, hi] = RANGES[st.r];
+  let v;
+  do { v = lo + Math.floor(Math.random() * (hi - lo + 1)); } while (v === st.n);
+  st.n = v;
+}
+
+$('fromSeg').addEventListener('change', e => {
+  st.from = Number(e.target.value);
+  if (st.to === st.from) st.to = st.from === 10 ? 2 : 10;
+  syncCtl();
+  renderTask();
+});
+$('toSeg').addEventListener('change', e => { st.to = Number(e.target.value); syncCtl(); renderTask(); });
+$('mSeg').addEventListener('change', e => { st.m = e.target.value; renderTask(); });
+$('rSeg').addEventListener('change', e => { st.r = Number(e.target.value); randomN(); renderTask(); });
+$('newBtn').addEventListener('click', () => { ownMsg.textContent = ''; randomN(); renderTask(); });
+stagesEl.addEventListener('input', () => { doneEl.hidden = true; });
+$('own').addEventListener('submit', e => {
+  e.preventDefault();
+  const p = st.from, s = strip0(norm(ownIn.value));
+  if (!s) { ownMsg.textContent = `Wpisz liczbę w systemie ${p}.`; return; }
+  if (!isIn(s, p)) { ownMsg.textContent = `W systemie ${p} dozwolone są tylko ${ALLOWED[p]}.`; return; }
+  const v = s.length > 24 ? Infinity : parseInt(s, p);
+  if (v < 1 || v > MAX_OWN) {
+    ownMsg.innerHTML = `Podaj liczbę od 1 do ${sub(inBase(MAX_OWN, p), p)}${p === 10 ? '' : ` (${sub(MAX_OWN, 10)})`}.`;
+    return;
+  }
+  ownMsg.textContent = '';
+  st.n = v;
+  renderTask();
+});
+
+/* Tabele pomocnicze i przykłady */
+$('digits').tBodies[0].innerHTML = Array.from({ length: 16 }, (_, v) =>
+  `<tr><td>${v}</td><td>${v.toString(2).padStart(4, '0')}</td><td>${v.toString(8)}</td><td>${inBase(v, 16)}</td></tr>`).join('');
+$('pows').innerHTML = `<thead><tr><th scope="col">n</th>${Array.from({ length: 11 }, (_, e) => `<th scope="col">${e}</th>`).join('')}</tr></thead><tbody>${[2, 8, 16].map(p =>
+  `<tr><th scope="row">${p}<sup>n</sup></th>${Array.from({ length: 11 }, (_, e) => `<td>${p ** e <= 1048576 ? p ** e : ''}</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+document.querySelectorAll('.ex[data-kind]').forEach(ex => {
+  const d = { kind: ex.dataset.kind, from: Number(ex.dataset.from), to: Number(ex.dataset.to), n: Number(ex.dataset.n) };
+  const box = document.createElement('div');
+  const w = BUILD[d.kind](box, d);
+  w.solve();
+  box.querySelectorAll('[hidden]').forEach(x => x.remove());
+  box.querySelectorAll('.f').forEach(f => {
+    const v = document.createElement('span');
+    v.className = 'v';
+    v.dataset.k = f.querySelector('input').dataset.k;
+    v.textContent = f.querySelector('input').value;
+    f.replaceWith(v);
+  });
+  ex.innerHTML = `<p class="cap">Przykład: ${sub(inBase(d.n, d.from), d.from)} → system ${d.to}</p>`;
+  const expr = document.createElement('p');
+  expr.className = 'expr';
+  expr.innerHTML = w.expr;
+  ex.append(box, expr);
+});
+
+randomN();
+syncCtl();
+renderTask();
+}
+</script>
+</body>
+</html>
